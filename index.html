@@ -139,6 +139,8 @@
   .rows .yr { font: 500 .8125rem/1.9 var(--mono); color: var(--muted); }
   .rows strong { font-weight: 600; }
   .rows p { margin: 0; color: var(--muted); }
+  .timeline li { grid-template-columns: 96px 1fr; }
+  @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
 
   ul.plain { margin: 0; padding: 0; list-style: none; }
   ul.plain li { padding-left: 20px; position: relative; margin-bottom: 8px; }
@@ -203,15 +205,28 @@
 
     <dl class="tools" aria-label="Tools I work with">
       <dt>Cloud &amp; IaC</dt><dd><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">AWS CDK</span></dd>
-      <dt>Containers</dt><dd><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">Docker</span></dd>
-      <dt>CI &amp; build</dt><dd><span class="tag">GitHub Actions</span><span class="tag">Bazel</span></dd>
-      <dt>Observability</dt><dd><span class="tag">Prometheus</span></dd>
+      <dt>Containers</dt><dd><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">Docker</span><span class="tag">Argo CD</span></dd>
+      <dt>CI &amp; build</dt><dd><span class="tag">GitLab CI/CD</span><span class="tag">GitHub Actions</span><span class="tag">Bazel</span></dd>
+      <dt>Security</dt><dd><span class="tag">HashiCorp Vault</span><span class="tag">Image scanning</span></dd>
+      <dt>Observability</dt><dd><span class="tag">Prometheus</span><span class="tag">Alertmanager</span><span class="tag">CloudWatch</span></dd>
       <dt>Language</dt><dd><span class="tag">Python</span></dd>
     </dl>
   </section>
 
+  <section aria-labelledby="experience">
+    <div class="label"><span><b>02</b> / Experience</span></div>
+    <h2 id="experience">Where I've worked</h2>
+    <ol class="rows timeline">
+      <li><span class="yr">2026–now</span><div><strong>Senior Cloud Engineer · Coretura</strong><p>AWS infrastructure, CI pipelines and security controls for a software-defined vehicle platform.</p></div></li>
+      <li><span class="yr">2022–2026</span><div><strong>DevOps → Senior DevSecOps Engineer · Volvo Autonomous Solutions</strong><p>Secure CI/CD with automated testing and security scanning, hardened Docker images, GitOps deployments on Kubernetes, and HashiCorp Vault for secrets. Mentored junior engineers. Joined as an ALTEN consultant, then in-house from 2024.</p></div></li>
+      <li><span class="yr">2014–2022</span><div><strong>Software Engineer → DevOps Engineer · VIRTUS, UFCG</strong><p>IoT and 5G applications in Python, C/C++ and Node.js, and a point-cloud plugin for CloudCompare. Then GitLab CI/CD and Terraform for AWS environments across development, staging and production.</p></div></li>
+      <li><span class="yr">2010–2013</span><div><strong>Researcher · CETENE</strong><p>Integrated circuit design at the DH-CETENE design house, part of the CI-Brasil programme.</p></div></li>
+      <li><span class="yr">2003–2014</span><div><strong>BSc and MSc studies in Computer Science · UFCG</strong><p>BSc 2008. MSc research 2012–2014, in Campina Grande, Brazil.</p></div></li>
+    </ol>
+  </section>
+
   <section aria-labelledby="oss">
-    <div class="label"><span><b>02</b> / Open source</span></div>
+    <div class="label"><span><b>03</b> / Open source</span></div>
     <h2 id="oss">Upstream contributions</h2>
     <!-- oss:start -->
     <div class="card feature">
@@ -243,7 +258,7 @@
   </section>
 
   <section aria-labelledby="projects">
-    <div class="label"><span><b>03</b> / Projects</span></div>
+    <div class="label"><span><b>04</b> / Projects</span></div>
     <h2 id="projects">Side projects</h2>
     <div class="grid">
       <a class="card" href="https://github.com/fabriciolelis/terraform-ecs-rds-template"><h3>terraform-ecs-rds-template <span aria-hidden="true">↗</span></h3><p>AWS infrastructure for a containerized app on ECS Fargate with an RDS database.</p></a>
@@ -254,7 +269,7 @@
   </section>
 
   <section aria-labelledby="hardware">
-    <div class="label"><span><b>04</b> / Hardware</span></div>
+    <div class="label"><span><b>05</b> / Hardware</span></div>
     <h2 id="hardware">Earlier work in hardware</h2>
     <ul class="rows">
       <li><span class="yr">2010</span><div><strong>Speaker verification IP core</strong><p>Real-time speaker verification, presented at IP-SoC 2010.</p></div></li>
@@ -265,13 +280,14 @@
   </section>
 
   <section aria-labelledby="certs">
-    <div class="label"><span><b>05</b> / Credentials</span></div>
+    <div class="label"><span><b>06</b> / Credentials</span></div>
     <h2 id="certs">Certifications and languages</h2>
     <ul class="plain">
-      <li>AWS Fundamentals specialization (Coursera)</li>
+      <li>AWS Fundamentals specialization (Coursera): cloud-native, security, migration, serverless</li>
       <li>Building Containerized Applications on AWS (Coursera)</li>
       <li>Docker Mastery with Kubernetes + Swarm (Udemy)</li>
       <li>EF SET English, C1 Advanced</li>
+      <li>Altera Technical Training (Macnica DHW, 2012)</li>
     </ul>
     <p class="muted" style="margin-top:20px">Portuguese (native) · English (full professional)</p>
   </section>
