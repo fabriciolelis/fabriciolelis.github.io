@@ -1,9 +1,0 @@
-# skills section data
-
-label: Ability
-id : cs
-#aspects: GitHub, Motivation, HTML5, ReactJS, Machine Learing, Python, Sleeping
-#percentage: 100, 35, 65, 80, 70, 90, 50
-
-aspects: Curiosity, GitHub, JavaScript, Python, SQL, Angular, C++, C#, SystemVerilog, Verilog, SystemC, Scrum, IoT
-#percentage: 100, 80, 70, 70, 70, 70, 70, 70, 60, 60, 60, 70, 70

@@ -1,32 +1,27 @@
----
-layout: null
-title: 404
-permalink: /404.html
----
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 Error</title>
-    <!-- Mainly CSS -->
-    <link href="{{ "/static/assets/app-20170906.min.css" | prepend: site.baseurl }}" rel="stylesheet">
-    <link href="{{ "/static/css/custom.css" | prepend: site.baseurl }}" rel="stylesheet">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page not found · Fabrício Lélis</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<style>
+  :root { --bg:#F7F6F2; --fg:#14171C; --muted:#555C69; --copper:#9C4A14; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0C0F13; --fg:#ECEAE4; --muted:#9BA2AE; --copper:#E59155; } }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--fg);
+    font:400 1rem/1.6 "IBM Plex Sans", system-ui, sans-serif; text-align:center; padding:24px; }
+  .code { font:500 .8125rem/1 "IBM Plex Mono", ui-monospace, monospace; color:var(--copper); letter-spacing:.04em; }
+  h1 { font-size:2rem; margin:12px 0 8px; font-weight:600; }
+  p { color:var(--muted); margin:0 0 24px; }
+  a { color:var(--copper); text-underline-offset:3px; }
+</style>
 </head>
-<body class="gray-bg">
-    <div class="middle-box text-center animated fadeInDown">
-        <h1>404</h1>
-        <h3 class="font-bold">Page Not Found</h3>
-        <div class="error-desc">
-            <p>
-            Sorry, but the page you are looking for has not been found. Try checking the URL for error, then hit the refresh button on your browser or try found something else in my website.
-            </p>
-            <div>
-                <a class="btn btn-primary" href="{{ "/" | prepend: site.baseurl }}">Home</a>
-            </div>
-        </div>
-    </div>
-    <!-- Mainly scripts -->
-    <script src="{{"/static/assets/app-20170906.min.js"| prepend: site.baseurl }}"></script>
+<body>
+<main>
+  <p class="code">404 / NO TRACE</p>
+  <h1>Page not found</h1>
+  <p>This page doesn't exist. It may have been part of the old blog template.</p>
+  <a href="/">Back to the homepage</a>
+</main>
 </body>
 </html>

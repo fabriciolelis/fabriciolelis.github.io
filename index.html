@@ -5,74 +5,178 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Fabrício Lélis · Senior Cloud Engineer</title>
 <meta name="description" content="Fabrício Lélis, Senior Cloud Engineer in Gothenburg. AWS, Terraform, DevSecOps and CI infrastructure for software-defined vehicles." />
+<link rel="canonical" href="https://fabriciolelis.github.io/" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="Fabrício Lélis · Senior Cloud Engineer" />
+<meta property="og:description" content="Cloud and CI infrastructure for software-defined commercial vehicles. From FPGA and ASIC design to AWS." />
+<meta property="og:url" content="https://fabriciolelis.github.io/" />
+<meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0C0F13" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
+  /* Tokens: see docs/brand-guidelines.md ("Copper Trace") */
   :root {
-    --bg: #fafafa; --card: #ffffff; --fg: #09090b; --muted: #52525b;
-    --border: #e4e4e7; --accent: #2563eb; --accent-soft: #eff6ff;
+    --bg: #F7F6F2; --surface: #FFFFFF; --fg: #14171C; --muted: #555C69; --border: #E2DFD6;
+    --copper: #9C4A14; --copper-hover: #7A3A10; --green: #2A6E4D;
+    --grid: rgba(20, 23, 28, .09);
+    --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #09090b; --card: #18181b; --fg: #fafafa; --muted: #a1a1aa;
-      --border: #27272a; --accent: #60a5fa; --accent-soft: #172554;
+      --bg: #0C0F13; --surface: #151A21; --fg: #ECEAE4; --muted: #9BA2AE; --border: #252B35;
+      --copper: #E59155; --copper-hover: #F2B98E; --green: #63C495;
+      --grid: rgba(236, 234, 228, .08);
     }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--fg);
-    font: 400 1rem/1.6 "Space Grotesk", system-ui, sans-serif;
+    font: 400 1.0625rem/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { font-family: Archivo, system-ui, sans-serif; line-height: 1.2; margin: 0; }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { line-height: 1.25; margin: 0; font-weight: 600; }
+  p { margin: 0 0 16px; }
+  a { color: var(--copper); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s; }
+  a:hover { color: var(--copper-hover); }
+  :focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 4px; }
+  code, .mono { font-family: var(--mono); font-size: .9em; white-space: nowrap; }
   .skip { position: absolute; left: -999px; }
-  .skip:focus { left: 16px; top: 16px; background: var(--card); padding: 8px 12px; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  .skip:focus { left: 16px; top: 16px; z-index: 10; background: var(--surface); padding: 8px 12px; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
 
-  header { padding: 96px 0 56px; }
-  .eyebrow { color: var(--muted); font-size: .95rem; margin: 0 0 12px; }
-  h1 { font-size: clamp(2.4rem, 6vw, 3.5rem); font-weight: 700; letter-spacing: -.02em; }
-  .role { font-size: 1.25rem; margin: 12px 0 24px; color: var(--muted); }
-  .role strong { color: var(--fg); font-weight: 500; }
+  /* Header with pad grid */
+  header { position: relative; padding: 88px 0 64px; overflow: hidden; }
+  header::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background-image: radial-gradient(var(--grid) 1px, transparent 1.2px);
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+            mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  }
+  .mark {
+    display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px;
+    background: var(--fg); color: var(--bg); font: 600 1rem/1 var(--mono); letter-spacing: .02em;
+    margin-bottom: 32px;
+  }
+  .eyebrow { font: 500 .8125rem/1.4 var(--mono); color: var(--muted); margin: 0 0 12px; letter-spacing: .02em; }
+  h1 { font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.05; letter-spacing: -.025em; }
+  .now {
+    display: inline-flex; align-items: center; gap: 10px; margin: 24px 0 8px;
+    font: 500 .8125rem/1.4 var(--mono); color: var(--fg);
+    padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+  }
+  .now .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent); }
+  .lede { font-size: 1.25rem; line-height: 1.5; color: var(--muted); max-width: 36ch; margin: 12px 0 32px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0; list-style: none; }
   .links a {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
-    border: 1px solid var(--border); border-radius: 8px; background: var(--card);
-    color: var(--fg); text-decoration: none; font-weight: 500; transition: border-color .2s;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+    color: var(--fg); text-decoration: none; font-weight: 500; transition: border-color .15s, color .15s;
   }
-  .links a:hover { border-color: var(--accent); }
+  .links a:hover { border-color: var(--copper); color: var(--copper); }
   .links svg { width: 18px; height: 18px; fill: currentColor; }
 
-  section { padding: 40px 0; border-top: 1px solid var(--border); }
-  h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; }
-  p { margin: 0 0 16px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-  .tags li { padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); font-size: .9rem; }
+  /* Sections with datasheet labels */
+  section { padding: 48px 0; }
+  .label {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    font: 500 .8125rem/1.4 var(--mono); color: var(--muted); letter-spacing: .02em;
+  }
+  .label b { color: var(--copper); font-weight: 500; }
+  .label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, var(--copper), var(--border) 64px); }
+  h2 { font-size: 1.5rem; letter-spacing: -.01em; margin-bottom: 20px; }
 
-  .stat { font-family: Archivo, sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--accent); line-height: 1; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 12px; }
-  .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+  /* About: path from hardware to cloud */
+  .path { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0; margin: 32px 0; }
+  .node { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .node .k { font: 500 .75rem/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 4px; }
+  .node .v { margin: 0; font-weight: 500; }
+  .node.on { border-color: var(--copper); }
+  .wire { width: 56px; height: 2px; background: var(--copper); position: relative; }
+  .wire::before, .wire::after { content: ""; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--copper); }
+  .wire::before { left: -4px; } .wire::after { right: -4px; }
+  dl.tools { display: grid; grid-template-columns: max-content 1fr; gap: 12px 24px; margin: 0; }
+  dl.tools dt { font: 500 .8125rem/2 var(--mono); color: var(--muted); }
+  dl.tools dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font: 400 .8125rem/1 var(--mono); padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+
+  /* Cards */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; transition: border-color .15s; }
+  .card h3 { font-size: 1.0625rem; margin-bottom: 6px; }
   .card p { color: var(--muted); margin: 0; }
-  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .grid .card { margin: 0; }
-  ul.plain { margin: 0; padding-left: 20px; }
-  ul.plain li { margin-bottom: 8px; }
+  .feature { display: grid; grid-template-columns: auto 1fr; gap: 8px 28px; align-items: start; }
+  .stat { font-size: clamp(2.75rem, 7vw, 3.5rem); font-weight: 600; line-height: 1; color: var(--copper); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .stat small { display: block; font: 500 .75rem/1.4 var(--mono); color: var(--muted); letter-spacing: .04em; margin-top: 8px; text-transform: uppercase; }
+  .feature .more { margin-top: 12px; }
+  .also { color: var(--muted); margin-top: 20px; }
+  .contrib { margin: 12px 0 0; color: var(--muted); }
+  .contrib strong { color: var(--fg); font-weight: 600; }
+  .also code { white-space: normal; }
+  .recent-k { font: 500 .75rem/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 20px 0 8px !important; }
+  .recent { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .recent li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .9375rem; }
+  .recent time { font: 400 .8125rem/1.9 var(--mono); color: var(--muted); }
+  .recent a { color: var(--fg); text-decoration: none; }
+  .recent a:hover { color: var(--copper); text-decoration: underline; }
+  .synced { font: 400 .75rem/1.4 var(--mono); color: var(--muted); margin-top: 16px; }
+  @media (max-width: 600px) { .recent li { grid-template-columns: 1fr; gap: 0; } }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  a.card { display: block; text-decoration: none; color: inherit; }
+  a.card:hover { border-color: var(--copper); color: inherit; }
+  a.card h3 { font-family: var(--mono); font-weight: 500; font-size: .9375rem; color: var(--copper); display: flex; justify-content: space-between; gap: 12px; }
+  a.card h3 span { transition: transform .15s; }
+  a.card:hover h3 span { transform: translate(2px, -2px); }
+
+  /* Hardware rows */
+  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .rows li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .rows .yr { font: 500 .8125rem/1.9 var(--mono); color: var(--muted); }
+  .rows strong { font-weight: 600; }
+  .rows p { margin: 0; color: var(--muted); }
+
+  ul.plain { margin: 0; padding: 0; list-style: none; }
+  ul.plain li { padding-left: 20px; position: relative; margin-bottom: 8px; }
+  ul.plain li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 2px; background: var(--copper); }
   .muted { color: var(--muted); }
-  footer { padding: 40px 0 64px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }
+
+  footer { padding: 32px 0 64px; color: var(--muted); font: 400 .8125rem/1.6 var(--mono); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); padding-top: 24px; }
+
+  @media (max-width: 600px) {
+    body { font-size: 1rem; }
+    header { padding: 56px 0 40px; }
+    .lede { font-size: 1.125rem; }
+    section { padding: 36px 0; }
+    .path { grid-template-columns: 1fr; }
+    .wire { width: 2px; height: 28px; margin-left: 28px; }
+    .wire::before { top: -4px; left: -3px; } .wire::after { top: auto; bottom: -4px; right: auto; left: -3px; }
+    dl.tools { grid-template-columns: 1fr; gap: 6px; }
+    dl.tools dd { margin-bottom: 10px; }
+    .feature { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="wrap">
-  <header>
-    <p class="eyebrow">Gothenburg, Sweden · from Campina Grande, Brazil</p>
+<header>
+  <div class="wrap">
+    <div class="mark" aria-hidden="true">FL</div>
+    <p class="eyebrow">Gothenburg, SE · from Campina Grande, BR</p>
     <h1>Fabrício Lélis</h1>
-    <p class="role"><strong>Senior Cloud Engineer</strong> at Coretura, building cloud and CI infrastructure for software-defined commercial vehicles.</p>
+    <p class="now"><span class="dot" aria-hidden="true"></span>Senior Cloud Engineer at Coretura</p>
+    <p class="lede">Building cloud and CI infrastructure for software-defined commercial vehicles.</p>
     <ul class="links">
       <li><a href="https://www.linkedin.com/in/fabriciolelis">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -81,52 +185,87 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
         GitHub</a></li>
     </ul>
-  </header>
-</div>
+  </div>
+</header>
 
 <main id="main" class="wrap">
   <section aria-labelledby="about">
-    <h2 id="about">About</h2>
+    <div class="label"><span><b>01</b> / About</span></div>
+    <h2 id="about">From circuit boards to cloud</h2>
     <p>I've worked in technology for 11+ years, the last 5+ on cloud. Today I design and run AWS infrastructure, CI pipelines and security controls for an automotive software platform.</p>
     <p>I started in hardware: FPGA prototyping, ASIC design and the verification of IP cores at UFCG. That background still shapes how I work. I test what I build, and I care about what happens when it fails.</p>
-    <ul class="tags" aria-label="Tools I work with">
-      <li>AWS</li><li>Terraform</li><li>AWS CDK</li><li>Kubernetes</li><li>Helm</li>
-      <li>Docker</li><li>GitHub Actions</li><li>Bazel</li><li>Prometheus</li><li>Python</li>
-    </ul>
+
+    <div class="path" role="img" aria-label="Career path: from hardware (FPGA, ASIC, IP verification) to cloud (AWS, infrastructure as code, CI)">
+      <div class="node"><p class="k">Then</p><p class="v">FPGA · ASIC · IP verification</p></div>
+      <div class="wire" aria-hidden="true"></div>
+      <div class="node on"><p class="k">Now</p><p class="v">AWS · Infrastructure as code · CI</p></div>
+    </div>
+
+    <dl class="tools" aria-label="Tools I work with">
+      <dt>Cloud &amp; IaC</dt><dd><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">AWS CDK</span></dd>
+      <dt>Containers</dt><dd><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">Docker</span></dd>
+      <dt>CI &amp; build</dt><dd><span class="tag">GitHub Actions</span><span class="tag">Bazel</span></dd>
+      <dt>Observability</dt><dd><span class="tag">Prometheus</span></dd>
+      <dt>Language</dt><dd><span class="tag">Python</span></dd>
+    </dl>
   </section>
 
   <section aria-labelledby="oss">
-    <h2 id="oss">Open source</h2>
-    <div class="card">
-      <p class="stat">14</p>
-      <h3 style="margin-top:8px">merged pull requests to <a href="https://github.com/awslabs/virtual-engineering-workbench">awslabs/virtual-engineering-workbench</a></h3>
-      <p>A platform for self-service engineering workbenches on AWS. I contributed deployment into an existing VPC, a <code>--diff</code> preview of CDK changes, multi-region deploy and destroy, runtime resource tagging, and fixes to the AMI image pipeline.
-      <a href="https://github.com/awslabs/virtual-engineering-workbench/pulls?q=is%3Apr+is%3Amerged+author%3Afabriciolelis">See all 14</a></p>
+    <div class="label"><span><b>02</b> / Open source</span></div>
+    <h2 id="oss">Upstream contributions</h2>
+    <!-- oss:start -->
+    <div class="card feature">
+      <p class="stat">30<small>merged PRs</small></p>
+      <div>
+        <h3>to <a href="https://github.com/awslabs/virtual-engineering-workbench">awslabs/virtual-engineering-workbench</a></h3>
+        <p>A platform for self-service engineering workbenches on AWS. Since September 2026 I've contributed:</p>
+        <ul class="plain contrib">
+          <li><strong>Deploy:</strong> deployment into an existing VPC, a <code>--diff</code> preview of CDK changes summarised as one table, and multi-region deploy and destroy.</li>
+          <li><strong>Image pipeline:</strong> Image Builder build logs kept in S3 with a retention rule, clearer test failures, and m7i defaults that more regions offer.</li>
+          <li><strong>Publishing:</strong> shared AMIs mapped and keyed by region, an SSH key for the default workbench template, and a check that rejects a volume smaller than the AMI's root volume.</li>
+          <li><strong>Platform:</strong> runtime resource tagging, frontend Lambdas on Node.js 26, and login dialog fixes.</li>
+        </ul>
+        <p class="recent-k">Latest merged</p>
+        <ol class="recent">
+          <li><time datetime="2026-12-10">2026-12-10</time> <a href="https://github.com/awslabs/virtual-engineering-workbench/pull/253">fix(publishing): refuse a VolumeSize below the AMI&#x27;s root volume at version creation</a></li>
+          <li><time datetime="2026-12-10">2026-12-10</time> <a href="https://github.com/awslabs/virtual-engineering-workbench/pull/284">fix(frontend): run the frontend Lambdas on Node.js 26</a></li>
+          <li><time datetime="2026-12-09">2026-12-09</time> <a href="https://github.com/awslabs/virtual-engineering-workbench/pull/255">fix(packaging): show why a recipe or component version test failed</a></li>
+          <li><time datetime="2026-12-09">2026-12-09</time> <a href="https://github.com/awslabs/virtual-engineering-workbench/pull/254">fix(packaging): default x86 tests and templates to m7i, which more regions offer</a></li>
+          <li><time datetime="2026-12-09">2026-12-09</time> <a href="https://github.com/awslabs/virtual-engineering-workbench/pull/282">fix(frontend): take the connection choice header from the translations</a></li>
+        </ol>
+        <p class="more"><a href="https://github.com/awslabs/virtual-engineering-workbench/pulls?q=is%3Apr+is%3Amerged+author%3Afabriciolelis">See all 30 pull requests →</a></p>
+      </div>
     </div>
-    <p class="muted">Also merged: <a href="https://github.com/foxglove/helm-charts/pull/106">foxglove/helm-charts</a> (proxy configuration) and <a href="https://github.com/CloudCompare/CloudCompare/pull/812">CloudCompare</a> (Brazilian Portuguese translation).</p>
+    <p class="also">Also merged: <a href="https://github.com/CloudCompare/CloudCompare/pulls?q=is%3Apr+is%3Amerged+author%3Afabriciolelis">CloudCompare/CloudCompare</a> (2 PRs: Brazilian Portuguese translation of the main window, and a main-window dialog change) and <a href="https://github.com/foxglove/helm-charts/pull/106">foxglove/helm-charts</a> (proxy configuration for primary site templates).</p>
+    <p class="also">In review: <a href="https://github.com/hashicorp/terraform-provider-aws/pull/51572">hashicorp/terraform-provider-aws</a> (<code>enable_tls_key_exchange_header</code> for <code>aws_lb</code>) and <a href="https://github.com/anchore/syft/pull/5628">anchore/syft</a> (detect the Rust standard library without the clang LLVM producer string).</p>
+    <p class="synced">Updated from GitHub on <time datetime="2026-12-10">2026-12-10</time>.</p>
+    <!-- oss:end -->
   </section>
 
   <section aria-labelledby="projects">
-    <h2 id="projects">Projects</h2>
+    <div class="label"><span><b>03</b> / Projects</span></div>
+    <h2 id="projects">Side projects</h2>
     <div class="grid">
-      <div class="card"><h3><a href="https://github.com/fabriciolelis/terraform-ecs-rds-template">terraform-ecs-rds-template</a></h3><p>AWS infrastructure for a containerized app on ECS Fargate with an RDS database.</p></div>
-      <div class="card"><h3><a href="https://github.com/fabriciolelis/monitoring">monitoring</a></h3><p>Monitors Docker containers with Prometheus and Alertmanager.</p></div>
-      <div class="card"><h3><a href="https://github.com/fabriciolelis/flask-celery">flask-celery</a></h3><p>Flask application with Celery background workers.</p></div>
-      <div class="card"><h3><a href="https://github.com/fabriciolelis/formula-insights-api">formula-insights-api</a></h3><p>API and data ingestion application.</p></div>
+      <a class="card" href="https://github.com/fabriciolelis/terraform-ecs-rds-template"><h3>terraform-ecs-rds-template <span aria-hidden="true">↗</span></h3><p>AWS infrastructure for a containerized app on ECS Fargate with an RDS database.</p></a>
+      <a class="card" href="https://github.com/fabriciolelis/monitoring"><h3>monitoring <span aria-hidden="true">↗</span></h3><p>Monitors Docker containers with Prometheus and Alertmanager.</p></a>
+      <a class="card" href="https://github.com/fabriciolelis/flask-celery"><h3>flask-celery <span aria-hidden="true">↗</span></h3><p>Flask application with Celery background workers.</p></a>
+      <a class="card" href="https://github.com/fabriciolelis/formula-insights-api"><h3>formula-insights-api <span aria-hidden="true">↗</span></h3><p>API and data ingestion application.</p></a>
     </div>
   </section>
 
   <section aria-labelledby="hardware">
+    <div class="label"><span><b>04</b> / Hardware</span></div>
     <h2 id="hardware">Earlier work in hardware</h2>
-    <ul class="plain">
-      <li><strong>Speaker verification IP core</strong> for real-time speaker verification (IP-SoC 2010)</li>
-      <li><strong>Terpsicore</strong>, a low-power MPEG-4 video decoder fabricated in 0.35 µm CMOS (2009)</li>
-      <li><strong>eTBc</strong>, a tool that semi-automatically generates testbenches, with the VeriSC methodology</li>
-      <li><strong>Utopia</strong>, a 32-bit pipelined RISC processor with cache, from RTL to ASIC</li>
+    <ul class="rows">
+      <li><span class="yr">2010</span><div><strong>Speaker verification IP core</strong><p>Real-time speaker verification, presented at IP-SoC 2010.</p></div></li>
+      <li><span class="yr">2009</span><div><strong>Terpsicore</strong><p>A low-power MPEG-4 video decoder fabricated in 0.35 µm CMOS.</p></div></li>
+      <li><span class="yr">—</span><div><strong>eTBc</strong><p>A tool that semi-automatically generates testbenches, with the VeriSC methodology.</p></div></li>
+      <li><span class="yr">—</span><div><strong>Utopia</strong><p>A 32-bit pipelined RISC processor with cache, from RTL to ASIC.</p></div></li>
     </ul>
   </section>
 
   <section aria-labelledby="certs">
+    <div class="label"><span><b>05</b> / Credentials</span></div>
     <h2 id="certs">Certifications and languages</h2>
     <ul class="plain">
       <li>AWS Fundamentals specialization (Coursera)</li>
@@ -134,10 +273,15 @@
       <li>Docker Mastery with Kubernetes + Swarm (Udemy)</li>
       <li>EF SET English, C1 Advanced</li>
     </ul>
-    <p class="muted" style="margin-top:16px">Portuguese (native) · English (full professional)</p>
+    <p class="muted" style="margin-top:20px">Portuguese (native) · English (full professional)</p>
   </section>
 </main>
 
-<footer class="wrap">© 2026 Fabrício Lélis</footer>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Fabrício Lélis</span>
+    <a href="https://github.com/fabriciolelis/fabriciolelis.github.io">Source on GitHub</a>
+  </div>
+</footer>
 </body>
 </html>
