@@ -16,6 +16,7 @@
     "foxglove/helm-charts": "proxy configuration for primary site templates",
     "CloudCompare/CloudCompare": "Brazilian Portuguese translation of the main window, and a main-window dialog change",
     "hashicorp/terraform-provider-aws#51572": "<code>enable_tls_key_exchange_header</code> for <code>aws_lb</code>",
-    "anchore/syft#5628": "detect the Rust standard library without the clang LLVM producer string"
+    "anchore/syft#5628": "detect the Rust standard library without the clang LLVM producer string",
+    "argoproj/argo-cd#31844": "don't fold long strings when rendering YAML in the UI"
   }
 }
